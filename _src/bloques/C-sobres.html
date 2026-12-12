@@ -1,0 +1,35 @@
+<!-- INSERTAR: reemplaza la sección de lluvia de sobres (section#regalos) en index.html -->
+<section id="regalos" class="ls-sec">
+  <div class="ls-rain" id="ls-rain" aria-hidden="true"></div>
+  <div class="ls-stage">
+    <span class="ls-eyebrow">Con cariño</span>
+    <h2 class="ls-title">Lluvia de Sobres</h2>
+    <div class="ls-rule"></div>
+    <button class="ls-btn" id="ls-btn" type="button" aria-label="Sobre, toca para abrir" aria-expanded="false">
+      <div class="ls-body" id="ls-body">
+        <svg class="ls-svg" viewBox="0 0 260 200" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="ls-paper" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFF1DE"/><stop offset="1" stop-color="#FFF7EC"/></linearGradient></defs>
+          <rect x="18" y="52" width="224" height="132" rx="8" fill="url(#ls-paper)" stroke="#B87333" stroke-width="1.5"/>
+          <path d="M18 184 L130 110 L242 184" stroke="#D9A58A" stroke-width="1.1" fill="none"/>
+        </svg>
+        <div class="ls-flap" aria-hidden="true">
+          <svg viewBox="0 0 224 86" preserveAspectRatio="none" style="width:100%;height:100%;display:block">
+            <defs><linearGradient id="ls-flapg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FBE9D2"/><stop offset="1" stop-color="#FFF7EC"/></linearGradient></defs>
+            <path d="M0 0 L112 86 L224 0 Z" fill="url(#ls-flapg)" stroke="#B87333" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <svg class="ls-seal" viewBox="0 0 60 60" aria-hidden="true">
+          <defs><radialGradient id="ls-sealg" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#F6D5BC"/><stop offset=".5" stop-color="#B76E79"/><stop offset="1" stop-color="#9b4b69"/></radialGradient></defs>
+          <circle cx="30" cy="30" r="28" fill="url(#ls-sealg)"/>
+          <circle cx="30" cy="30" r="21.5" fill="none" stroke="#F6D5BC" stroke-width="1.1" opacity=".9"/>
+          <text x="30" y="39" text-anchor="middle" font-family="'Cormorant Garamond',serif" font-weight="600" font-size="27" fill="#FFF7EC">V</text>
+        </svg>
+      </div>
+      <div class="ls-msg" aria-live="polite">
+        <p class="ls-msg-t">Tu presencia es mi mejor regalo</p>
+        <p class="ls-msg-d">Si deseas tener un detalle conmigo, habrá una lluvia de sobres el día del evento.</p>
+      </div>
+      <span class="ls-hint" id="ls-hint">Toca para abrir</span>
+    </button>
+  </div>
+</section>

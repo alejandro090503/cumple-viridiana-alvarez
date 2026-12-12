@@ -1,0 +1,22 @@
+/* INSERTAR: antes de </style> */
+/* Bola de espejos viva (oro rosa / cobre / champán). El JS envuelve cada canvas.bola-viva en un span con las mismas clases. */
+.bola-viva{--s:120px;position:relative;display:block;width:var(--s);height:var(--s);z-index:0;pointer-events:none}
+.bola-viva .bv-cv{display:block;width:100%;height:100%;border-radius:50%;
+  box-shadow:0 0 0 1px rgba(246,213,188,.45),0 0 26px 3px rgba(183,110,121,.28),0 12px 22px rgba(122,62,44,.3)}
+.bola-viva .bv-flare{position:absolute;width:calc(var(--s)*.62);height:calc(var(--s)*.62);left:14%;top:8%;
+  background:url(assets/flare.webp) center/contain no-repeat;opacity:.6;transform:translate(-50%,-50%);animation:bvFlare 5.4s ease-in-out infinite}
+.bola-viva .bv-flare+.bv-flare{left:72%;top:66%;width:calc(var(--s)*.4);height:calc(var(--s)*.4);animation-delay:-2.7s}
+@keyframes bvFlare{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}}
+/* hilo fino colgando */
+.bola-viva::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:90px;margin-left:-.5px;
+  background:linear-gradient(to bottom,rgba(184,115,51,0),#B87333 70%,#7A3E2C)}
+/* variantes asomando por la orilla: la sección contenedora debe ser position:relative; overflow-x:hidden */
+.bola-viva.bv-izq,.bola-viva.bv-der{position:absolute;z-index:0;animation:bvLevita 6.5s ease-in-out infinite}
+.bola-viva.bv-izq{left:calc(var(--s)*-.42);top:2.5rem}
+.bola-viva.bv-der{right:calc(var(--s)*-.42);top:2.5rem;animation-delay:-3.2s}
+.bola-viva.bv-centro{margin:0 auto;animation:bvLevita 6.5s ease-in-out infinite}
+@keyframes bvLevita{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-9px) rotate(1.2deg)}}
+canvas.bola-viva{width:var(--s);height:var(--s)}
+@media (prefers-reduced-motion:reduce){
+  .bola-viva,.bola-viva .bv-flare{animation:none!important}
+}

@@ -1,0 +1,27 @@
+/* INSERTAR: en index.html, antes de </style> (usa --bg, --dark, --accent, --gold con fallback) */
+.ls-sec{position:relative;background:var(--bg,#F7E7CE);padding:72px 20px 80px;text-align:center;overflow:hidden;overflow:clip;font-family:'Cormorant Garamond',serif}
+.ls-rain{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ls-drop{position:absolute;top:0;left:0;opacity:0;will-change:transform,opacity}
+.ls-stage{position:relative;z-index:1}
+.ls-eyebrow{display:block;font-size:14px;font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--gold,#B87333)}
+.ls-title{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,10vw,52px);line-height:1.1;margin:10px 0 0;color:var(--dark,#4A1F33)}
+.ls-rule{width:110px;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,#D9A58A,transparent)}
+.ls-btn{display:flex;flex-direction:column;align-items:center;margin:34px auto 0;padding:10px 12px 14px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;opacity:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none;position:relative;z-index:2}
+.ls-body{position:relative;width:min(258px,70vw);aspect-ratio:260/200;perspective:700px;-webkit-perspective:700px}
+.ls-body.ls-landed{animation:ls-breathe 3.6s ease-in-out infinite}
+@keyframes ls-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.ls-svg{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 22px rgba(74,31,51,.22))}
+.ls-flap{position:absolute;top:23%;left:6.9%;width:86.2%;height:43%;transform-origin:top center;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .65s cubic-bezier(.4,0,.2,1);pointer-events:none;z-index:2}
+.ls-btn.ls-open .ls-flap{transform:rotateX(-175deg)}
+.ls-seal{position:absolute;top:52%;left:50%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;transition:opacity .35s ease,transform .5s ease;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(74,31,51,.35))}
+.ls-btn.ls-open .ls-seal{opacity:0;transform:translate(-50%,-50%) scale(.7)}
+.ls-msg{margin-top:22px;max-width:320px;opacity:0;transform:translateY(8px);transition:opacity .45s .3s ease,transform .45s .3s ease;pointer-events:none}
+.ls-btn.ls-open .ls-msg{opacity:1;transform:none}
+.ls-msg-t{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(26px,7.4vw,32px);line-height:1.2;margin:0 0 10px;color:var(--accent,#9b4b69)}
+.ls-msg-d{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.55;margin:0;color:var(--dark,#4A1F33)}
+.ls-hint{position:absolute;left:0;right:0;bottom:-4px;font-size:14px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold,#B87333);opacity:0;transition:opacity .4s ease}
+.ls-btn.ls-ready .ls-hint{opacity:.85;animation:ls-pulse 2.4s ease-in-out infinite}
+@keyframes ls-pulse{0%,100%{opacity:.5}50%{opacity:.95}}
+/* el texto reserva su sitio: el hint queda debajo de la zona del mensaje */
+.ls-btn{padding-bottom:44px}
+@media(prefers-reduced-motion:reduce){.ls-body.ls-landed,.ls-btn.ls-ready .ls-hint{animation:none!important}.ls-flap,.ls-seal,.ls-msg{transition-duration:.01s;transition-delay:0s}}
