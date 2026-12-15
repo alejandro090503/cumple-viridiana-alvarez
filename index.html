@@ -1087,21 +1087,25 @@ html body .ei-card{z-index:2}
 html body .dc-duo{display:flex;justify-content:center;align-items:flex-end;gap:10px;max-width:none}
 html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
-/* Lluvia de sobres: flores que se mecen con el viento */
+/* Fondos: flores y hojas de las esquinas se mecen con el viento (todas las secciones) */
 .vb-viento{background:none!important}
-.vb-viento i{position:absolute;inset:0;background:var(--bgv) center/cover no-repeat;will-change:transform}
-.vb-viento .vt-base{
-  -webkit-mask-image:radial-gradient(ellipse 80% 42% at 0 0,transparent 55%,#000 100%),radial-gradient(ellipse 80% 42% at 100% 100%,transparent 55%,#000 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:radial-gradient(ellipse 80% 42% at 0 0,transparent 55%,#000 100%),radial-gradient(ellipse 80% 42% at 100% 100%,transparent 55%,#000 100%);
-  mask-composite:intersect}
-.vb-viento .vt-tl{transform-origin:0 0;animation:vtA 7s ease-in-out infinite;
-  -webkit-mask-image:radial-gradient(ellipse 80% 42% at 0 0,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 80% 42% at 0 0,#000 55%,transparent 100%)}
-.vb-viento .vt-br{transform-origin:100% 100%;animation:vtB 8s ease-in-out -2.5s infinite;
-  -webkit-mask-image:radial-gradient(ellipse 80% 42% at 100% 100%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 80% 42% at 100% 100%,#000 55%,transparent 100%)}
-@keyframes vtA{0%,100%{transform:rotate(0) skewX(0)}30%{transform:rotate(1.3deg) skewX(.8deg)}52%{transform:rotate(.4deg) skewX(.2deg)}76%{transform:rotate(1.7deg) skewX(1deg)}}
-@keyframes vtB{0%,100%{transform:rotate(0) skewX(0)}28%{transform:rotate(-1.2deg) skewX(-.7deg)}55%{transform:rotate(-.3deg)}80%{transform:rotate(-1.6deg) skewX(-.9deg)}}
+.vb-viento i{position:absolute;inset:0;background:var(--bgv) center/cover no-repeat}
+.vb-viento .vt-base{-webkit-mask-image:radial-gradient(ellipse 62% 40% at 0 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 0 100%,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 100%,transparent 52%,#000 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 62% 40% at 0 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 0 100%,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 100%,transparent 52%,#000 100%);mask-composite:intersect}
+.vb-viento .vt-tl{transform-origin:0 0;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 0 0,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 0 0,#000 52%,transparent 100%)}
+.vv-on .vt-tl{animation:vtA 7s ease-in-out 0s infinite;will-change:transform}
+.vb-viento .vt-tr{transform-origin:100% 0;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 100% 0,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 100% 0,#000 52%,transparent 100%)}
+.vv-on .vt-tr{animation:vtB 8s ease-in-out -3s infinite;will-change:transform}
+.vb-viento .vt-bl{transform-origin:0 100%;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 0 100%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 0 100%,#000 52%,transparent 100%)}
+.vv-on .vt-bl{animation:vtA 8.5s ease-in-out -5s infinite;will-change:transform}
+.vb-viento .vt-br{transform-origin:100% 100%;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 100% 100%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 100% 100%,#000 52%,transparent 100%)}
+.vv-on .vt-br{animation:vtB 7.5s ease-in-out -2s infinite;will-change:transform}
+.vv-on .vt-tr,.vv-on .vt-bl{animation-direction:reverse}
+@keyframes vtA{0%,100%{transform:rotate(0) skewX(0)}30%{transform:rotate(1.2deg) skewX(.7deg)}52%{transform:rotate(.35deg) skewX(.2deg)}76%{transform:rotate(1.5deg) skewX(.9deg)}}
+@keyframes vtB{0%,100%{transform:rotate(0) skewX(0)}28%{transform:rotate(-1.1deg) skewX(-.6deg)}55%{transform:rotate(-.3deg)}80%{transform:rotate(-1.4deg) skewX(-.8deg)}}
 @media (prefers-reduced-motion:reduce){.vb-viento i{animation:none!important}}
+html body footer{min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-bottom:150px}
+footer .vb-viento i{background-position:center bottom}
+html body footer .fd{line-height:1.9}
 </style>
 </head>
 <body>
@@ -1198,7 +1202,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- COUNTDOWN -->
   <section id="scd" class="rv">
-    <div class="vb" style="background-image:url(bg-uvas.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-uvas.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="eyebrow">¡Ya Falta Poco!</div>
     <h2 class="sec-title">Cuenta Regresiva</h2>
     <div class="cd-row">
@@ -1211,7 +1215,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- FRASE 1 -->
   <section class="quote-sec rv" aria-label="Frase inspiracional">
-    <div class="vb" style="background-image:url(bg-floral-1.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-floral-1.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <span class="quote-glyph" aria-hidden="true">"</span>
     <p class="quote-text">No le tengas miedo a los años,<br>ni le tengas miedo a la vida.<br>Vive tus sueños y sé feliz.</p>
     <div class="quote-rule" aria-hidden="true">
@@ -1223,7 +1227,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- UBICACIÓN · F filo de luz -->
   <section class="lug-sec rv" id="slugar" aria-label="El lugar">
-    <div class="vb" style="background-image:url(bg-floral-3.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-floral-3.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="eyebrow">Celebración</div>
     <h2 class="sec-title">El lugar</h2>
     <div class="lug-card">
@@ -1240,7 +1244,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- CALENDAR -->
   <section class="rv cal-c" id="scal">
-    <div class="vb" style="background-image:url(bg-botanica.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-botanica.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="eyebrow">No lo Olvides</div>
     <h2 class="sec-title">Guárdalo</h2>
     <p>Agrega el festejo a tu calendario</p>
@@ -1249,7 +1253,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- DRESS CODE -->
   <section class="rv" id="sdc">
-    <div class="vb" style="background-image:url(bg-floral-2.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-floral-2.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="eyebrow">Etiqueta</div>
     <h2 class="sec-title">Dress Code</h2>
     <div class="dc-note">80's y 90's</div>
@@ -1268,7 +1272,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- FRASE 2 -->
   <section class="quote-sec rv" aria-label="Frase inspiracional">
-    <div class="vb" style="background-image:url(bg-floral-3.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-floral-3.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <span class="quote-glyph" aria-hidden="true">"</span>
     <p class="quote-text">La mejor edad de la mujer,<br>es cuando deja de cumplir años<br>y comienza a cumplir sueños.</p>
     <div class="quote-rule" aria-hidden="true">
@@ -1280,7 +1284,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- MESA DE REGALOS · lluvia de sobres -->
 <section id="regalos" class="ls-sec">
-    <div class="vb vb-viento" style="--bgv:url(bg-regalos.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-br"></i></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-regalos.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
   <div class="ls-rain" id="ls-rain" aria-hidden="true"></div>
   <div class="ls-stage">
     <span class="ls-eyebrow">Con cariño</span>
@@ -1318,7 +1322,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- AVISO SOLO ADULTOS + ÁLBUM -->
   <section class="rv" id="salbum">
-    <div class="vb" style="background-image:url(bg-album.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-album.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
 
     <!-- Álbum compartido -->
     <div class="eyebrow">Comparte tus Momentos</div>
@@ -1335,7 +1339,7 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
     <!-- RSVP -->
   <section id="srsvp" class="rv" style="text-align:center">
-    <div class="vb" style="background-image:url(bg-rsvp.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-rsvp.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="eyebrow">Confirmación de Asistencia</div>
     <h2 class="sec-title">¿Me acompañas?</h2>
 
@@ -1384,9 +1388,9 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 
   <!-- FOOTER -->
   <footer>
-    <div class="vb" style="background-image:url(bg-pie.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-pie.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="fn">Viry Álvarez</div>
-    <div class="fd">13 · Febrero · 2027 · Chalco, Méx.</div>
+    <div class="fd">13 · Febrero · 2027<br>Chalco, Méx.</div>
     <div class="fc">Invitación creada por <a href="https://www.instagram.com/elysium.invitaciones" target="_blank" rel="noopener">@elysium.invitaciones</a></div>
   </footer>
 
@@ -2551,6 +2555,11 @@ function initBola(){
 }
 
 initBola();
+</script>
+<script>
+/* viento: solo se animan los fondos que están en pantalla (memoria de iPhone) */
+(function(){var vs=[].slice.call(document.querySelectorAll('.vb-viento'));if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.classList.add('vv-on')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('vv-on',e.isIntersecting)})},{rootMargin:'120px 0px'});vs.forEach(function(v){io.observe(v)});})();
 </script>
 </body>
 </html>
