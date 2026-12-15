@@ -1092,20 +1092,33 @@ html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
 .vb-viento i{position:absolute;inset:0;background:var(--bgv) center/cover no-repeat}
 .vb-viento .vt-base{-webkit-mask-image:radial-gradient(ellipse 62% 40% at 0 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 0 100%,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 100%,transparent 52%,#000 100%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 62% 40% at 0 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 0,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 0 100%,transparent 52%,#000 100%),radial-gradient(ellipse 62% 40% at 100% 100%,transparent 52%,#000 100%);mask-composite:intersect}
 .vb-viento .vt-tl{transform-origin:0 0;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 0 0,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 0 0,#000 52%,transparent 100%)}
-.vv-on .vt-tl{animation:vtA 7s ease-in-out 0s infinite;will-change:transform}
+.vv-on .vt-tl{animation:vtA 5.5s ease-in-out 0s infinite;will-change:transform}
 .vb-viento .vt-tr{transform-origin:100% 0;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 100% 0,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 100% 0,#000 52%,transparent 100%)}
-.vv-on .vt-tr{animation:vtB 8s ease-in-out -3s infinite;will-change:transform}
+.vv-on .vt-tr{animation:vtB 6.2s ease-in-out -3s infinite;will-change:transform}
 .vb-viento .vt-bl{transform-origin:0 100%;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 0 100%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 0 100%,#000 52%,transparent 100%)}
-.vv-on .vt-bl{animation:vtA 8.5s ease-in-out -5s infinite;will-change:transform}
+.vv-on .vt-bl{animation:vtA 6.6s ease-in-out -5s infinite;will-change:transform}
 .vb-viento .vt-br{transform-origin:100% 100%;-webkit-mask-image:radial-gradient(ellipse 62% 40% at 100% 100%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 62% 40% at 100% 100%,#000 52%,transparent 100%)}
-.vv-on .vt-br{animation:vtB 7.5s ease-in-out -2s infinite;will-change:transform}
+.vv-on .vt-br{animation:vtB 5.8s ease-in-out -2s infinite;will-change:transform}
 .vv-on .vt-tr,.vv-on .vt-bl{animation-direction:reverse}
-@keyframes vtA{0%,100%{transform:rotate(0) skewX(0)}30%{transform:rotate(1.2deg) skewX(.7deg)}52%{transform:rotate(.35deg) skewX(.2deg)}76%{transform:rotate(1.5deg) skewX(.9deg)}}
-@keyframes vtB{0%,100%{transform:rotate(0) skewX(0)}28%{transform:rotate(-1.1deg) skewX(-.6deg)}55%{transform:rotate(-.3deg)}80%{transform:rotate(-1.4deg) skewX(-.8deg)}}
+@keyframes vtA{0%,100%{transform:rotate(0) skewX(0)}22%{transform:rotate(2.4deg) skewX(1.4deg) translateX(3px)}40%{transform:rotate(.8deg) skewX(.4deg)}58%{transform:rotate(3deg) skewX(1.8deg) translateX(4px)}78%{transform:rotate(1deg) skewX(.6deg)}}
+@keyframes vtB{0%,100%{transform:rotate(0) skewX(0)}25%{transform:rotate(-2.2deg) skewX(-1.3deg) translateX(-3px)}45%{transform:rotate(-.7deg)}62%{transform:rotate(-2.8deg) skewX(-1.7deg) translateX(-4px)}82%{transform:rotate(-.9deg) skewX(-.5deg)}}
 @media (prefers-reduced-motion:reduce){.vb-viento i{animation:none!important}}
 html body footer{min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-bottom:150px}
 footer .vb-viento i{background-position:center bottom}
 html body footer .fd{line-height:1.9}
+
+/* Hero acuarela con marco (fondo claro, letras oscuras) */
+html body #hero{background:#F7E7CE;isolation:isolate;min-height:0;height:auto;aspect-ratio:9/16;justify-content:center}
+html body #hero .hero-bg,html body #hero .hero-veil,html body #hero .lp-niebla,html body #hero .lp-flare-wrap{display:none!important}
+#hero .vb-hero::after{display:none}
+#hero .vb-hero i{background-size:100% 100%}
+html body #hero .hero-bottom{transform:translateY(-6%)}
+html body #hero .hero-eyebrow{color:#9b4b69!important;text-shadow:none}
+html body #hero .hero-number{color:#4A1F33!important;text-shadow:0 2px 0 rgba(255,247,236,.8),0 0 26px rgba(255,247,236,.9)!important}
+html body #hero .hero-years-label{color:#9b4b69!important}
+html body #hero .hero-names,html body #hero .hero-names .lp-glints{color:#4A1F33!important;text-shadow:0 0 22px rgba(255,247,236,.95)!important}
+html body #hero .hero-badge{background:rgba(255,247,236,.72)!important;border-color:rgba(183,110,121,.55)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body #hero .hero-badge span{color:#7A3E2C!important}
 </style>
 </head>
 <body>
@@ -1165,6 +1178,7 @@ html body footer .fd{line-height:1.9}
 
   <!-- HERO -->
   <section class="hero" id="hero" style="padding:0;">
+    <div class="vb vb-viento vb-hero" style="--bgv:url(hero-bg.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="hero-bg"></div>
     <div class="hero-veil"></div>
     <div class="lp-flare" data-x="80%" data-y="18%" data-s="1"></div>
