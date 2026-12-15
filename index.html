@@ -1119,6 +1119,27 @@ html body #hero .hero-years-label{color:#9b4b69!important}
 html body #hero .hero-names,html body #hero .hero-names .lp-glints{color:#4A1F33!important;text-shadow:0 0 22px rgba(255,247,236,.95)!important}
 html body #hero .hero-badge{background:rgba(255,247,236,.72)!important;border-color:rgba(183,110,121,.55)!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html body #hero .hero-badge span{color:#7A3E2C!important}
+
+/* ═══ Brillos de Kiara en toda la invitación (versión clara) ═══ */
+.kx-card{position:relative}
+.kx-card>*:not(.kx-rim):not(.kx-sheen):not(.kx-line){position:relative;z-index:4}
+.kx-card>.kx-line{inset:5px;border-radius:inherit}
+.kx-rim i{animation-delay:var(--del,0s)}
+.kx-sheen i{animation-delay:var(--del,0s)}
+/* brillo que recorre los textos */
+.kx-foil{background-image:linear-gradient(104deg,transparent 41%,rgba(255,244,232,.95) 49%,rgba(246,213,188,.9) 52%,transparent 60%),linear-gradient(178deg,#6b2a48 0%,#4A1F33 42%,#8a4062 58%,#4A1F33 100%)!important;
+  background-size:260% 100%,100% 100%!important;background-repeat:no-repeat!important;-webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 10px rgba(255,247,236,.85));
+  animation:kxChrome 9s cubic-bezier(.5,0,.2,1) infinite!important;animation-delay:var(--fdel,0s)!important;padding:0 .08em}
+@keyframes kxChrome{0%,48%{background-position:135% 0,0 0}86%,100%{background-position:-35% 0,0 0}}
+/* contadores que levitan */
+.cd-box{animation:cdLev 4.8s ease-in-out infinite}
+.cd-box:nth-child(2){animation-delay:-1.2s}.cd-box:nth-child(3){animation-delay:-2.4s}.cd-box:nth-child(4){animation-delay:-3.6s}
+@keyframes cdLev{0%,100%{transform:translateY(0);box-shadow:0 6px 26px rgba(74,31,51,.12)}50%{transform:translateY(-8px);box-shadow:0 16px 30px -6px rgba(74,31,51,.2)}}
+@media (prefers-reduced-motion:reduce){.kx-foil,.cd-box{animation:none!important}}
+
+html body #scd>.lp-seda,html body #sdc>.lp-seda,html body #srsvp>.lp-seda{position:absolute!important;inset:0;width:100%;height:100%;z-index:-2!important}
+html body #scd>.lp-sfade,html body #sdc>.lp-sfade,html body #srsvp>.lp-sfade{position:absolute!important;z-index:-1!important}
 </style>
 </head>
 <body>
@@ -1216,7 +1237,7 @@ html body #hero .hero-badge span{color:#7A3E2C!important}
 
   <!-- COUNTDOWN -->
   <section id="scd" class="rv">
-    <div class="vb vb-viento" style="--bgv:url(bg-uvas.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
+    <canvas class="lp-seda" data-sombra="#B76E79" data-base="#E9C6B2" data-luz="#FFF6EC" aria-hidden="true"></canvas>
     <div class="eyebrow">¡Ya Falta Poco!</div>
     <h2 class="sec-title">Cuenta Regresiva</h2>
     <div class="cd-row">
@@ -1267,7 +1288,7 @@ html body #hero .hero-badge span{color:#7A3E2C!important}
 
   <!-- DRESS CODE -->
   <section class="rv" id="sdc">
-    <div class="vb vb-viento" style="--bgv:url(bg-floral-2.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
+    <canvas class="lp-seda" data-sombra="#B76E79" data-base="#E9C6B2" data-luz="#FFF6EC" aria-hidden="true"></canvas>
     <div class="eyebrow">Etiqueta</div>
     <h2 class="sec-title">Dress Code</h2>
     <div class="dc-note">80's y 90's</div>
@@ -1353,7 +1374,7 @@ html body #hero .hero-badge span{color:#7A3E2C!important}
 
     <!-- RSVP -->
   <section id="srsvp" class="rv" style="text-align:center">
-    <div class="vb vb-viento" style="--bgv:url(bg-rsvp.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
+    <canvas class="lp-seda" data-sombra="#B76E79" data-base="#E9C6B2" data-luz="#FFF6EC" aria-hidden="true"></canvas>
     <div class="eyebrow">Confirmación de Asistencia</div>
     <h2 class="sec-title">¿Me acompañas?</h2>
 
@@ -2574,6 +2595,17 @@ initBola();
 /* viento: solo se animan los fondos que están en pantalla (memoria de iPhone) */
 (function(){var vs=[].slice.call(document.querySelectorAll('.vb-viento'));if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.classList.add('vv-on')});return;}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('vv-on',e.isIntersecting)})},{rootMargin:'120px 0px'});vs.forEach(function(v){io.observe(v)});})();
+</script>
+<script>
+/* brillos Kiara: borde que destella + reflejo en cards, y brillo en textos */
+(function(){
+  var cards=document.querySelectorAll('.cd-box,#invitado-card,.rsvp2-bandeja,.rsvp2-pases,.album-qr-frame');
+  [].forEach.call(cards,function(c,k){if(c.querySelector(':scope>.kx-rim'))return;c.classList.add('kx-card');
+    c.style.setProperty('--del',(-k*1.7)+'s');
+    ['kx-line','kx-sheen','kx-rim'].forEach(function(n){var e=document.createElement('span');e.className=n;e.setAttribute('aria-hidden','true');if(n!=='kx-line')e.appendChild(document.createElement('i'));c.insertBefore(e,c.firstChild);});});
+  var txt=document.querySelectorAll('.sec-title,.hero-number,.hero-names .lp-glints,.lug-nom,footer .fn,.ls-title,.inv-nombre');
+  [].forEach.call(txt,function(t,k){t.classList.add('kx-foil');t.style.setProperty('--fdel',(-k*1.3)+'s');});
+})();
 </script>
 </body>
 </html>
