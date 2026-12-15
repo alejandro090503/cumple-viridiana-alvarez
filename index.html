@@ -146,8 +146,8 @@ section{padding:60px 26px;}
 .sec-title{font-family:'Great Vibes',cursive;font-size:52px;color:var(--dark);text-align:center;line-height:1.1;margin-bottom:30px;}
 
 /* ── FONDOS BOTÁNICOS (alternos: uvas · — · botanica · — · uvas · — · botanica) ── */
-#scd,#sgifts{background-image:url(bg-uvas.jpg);background-size:cover;background-position:center;position:relative;}
-#scal,#srsvp{background-image:url(bg-botanica.jpg);background-size:cover;background-position:center;position:relative;}
+
+
 #scd::before,#sgifts::before,#scal::before,#srsvp::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,#F7E7CE 0%,rgba(245,237,216,.18) 22%,rgba(245,237,216,.18) 78%,#F7E7CE 100%);z-index:0;pointer-events:none;}
 #scd>*,#sgifts>*,#scal>*,#srsvp>*{position:relative;z-index:1;}
 
@@ -963,8 +963,72 @@ html body #hero .hero-names,html body #hero .hero-eyebrow,html body #hero .hero-
 .rl-info span{font-size:17px;color:#F3E2D6;font-weight:500}
 #slugar{padding-top:10px}
 html body #hero .hero-badge span{white-space:nowrap}
+html body #hero .hero-badge{flex-wrap:wrap;justify-content:center;row-gap:4px;max-width:calc(100% - 8px);margin-left:auto;margin-right:auto;letter-spacing:2px;height:auto}
 @media (prefers-reduced-motion:reduce){.rl-sec{height:auto}.rl-st{position:relative;height:80svh}.rl-ph{--t:0%;--s:1}.rl-pre{display:none}.rl-info{--io:1}.rl-edge::before,.rl-edge::after,.dc-foto,.loc-card,html body #hero .hero-bg{animation:none!important}}
 
+/* Música: bola disco con giro real por cuadros + pluma rosa que baja al sonar */
+#musicFab{width:74px!important;height:74px!important;padding:0!important;border:0!important;border-radius:50%;
+  background:none!important;box-shadow:none!important;overflow:visible!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;touch-action:manipulation}
+#musicFab::before,#musicFab::after{content:none!important}
+.kdb-glow{position:absolute;left:3px;top:13px;width:58px;height:58px;border-radius:50%;
+  box-shadow:0 0 0 1px rgba(246,213,188,.3),0 0 16px 3px rgba(183,110,121,.32),0 8px 18px rgba(0,0,0,.65);opacity:.7}
+.kdb-ball{position:absolute;left:3px;top:13px;width:58px;height:58px;border-radius:50%;overflow:hidden;background:#111}
+.kdb-ball canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.kdb-gloss{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 33% 26%,rgba(255,255,255,.26),rgba(255,255,255,.04) 26%,transparent 44%),radial-gradient(circle at 50% 50%,transparent 62%,rgba(0,0,0,.42) 100%);
+  box-shadow:inset 0 0 0 .5px rgba(246,213,188,.42)}
+.kdb-orbit{position:absolute;left:32px;top:42px;width:0;height:0;opacity:0;transition:opacity 1.1s ease;animation:kdbOrbita 15s linear infinite;animation-play-state:paused}
+.kdb-orbit i{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:.5px;background:#F6D5BC;box-shadow:0 0 5px 1px rgba(183,110,121,.75);
+  transform:rotate(var(--a)) translateY(var(--o));animation:kdbEspejo 2.8s ease-in-out infinite;animation-delay:var(--e)}
+.kdb-orbit i:nth-child(1){--a:12deg;--o:-39px;--e:0s}
+.kdb-orbit i:nth-child(2){--a:74deg;--o:-43px;--e:-1.1s}
+.kdb-orbit i:nth-child(3){--a:139deg;--o:-38px;--e:-2.2s}
+.kdb-orbit i:nth-child(4){--a:196deg;--o:-44px;--e:-.6s}
+.kdb-orbit i:nth-child(5){--a:252deg;--o:-39px;--e:-1.7s}
+.kdb-orbit i:nth-child(6){--a:311deg;--o:-42px;--e:-2.5s}
+@keyframes kdbOrbita{to{transform:rotate(360deg)}}
+@keyframes kdbEspejo{0%,100%{opacity:.18}50%{opacity:1}}
+.kdb-spark{position:absolute;left:12px;top:17px;width:34px;height:34px;background:url(assets/flare-mini.webp) center/contain no-repeat;opacity:0}
+.kdb-feather{position:absolute;right:-13px;top:-19px;width:24px;height:76px;background:url(assets/pluma-aguja.webp) center top/contain no-repeat;
+  transform-origin:56% 2%;transform:rotate(1deg);transition:transform .7s cubic-bezier(.3,1.25,.5,1);
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+#musicFab.is-playing .kdb-orbit{opacity:1;animation-play-state:running}
+#musicFab.is-playing .kdb-glow{opacity:1;animation:kdbPulso 2.6s ease-in-out infinite}
+#musicFab.is-playing .kdb-spark{animation:kdbDestello 3.2s ease-in-out infinite}
+#musicFab.is-playing .kdb-feather{transform:rotate(19deg);animation:kdbVaiven 4.2s ease-in-out .75s infinite}
+@keyframes kdbVaiven{0%,100%{transform:rotate(19deg)}50%{transform:rotate(15.5deg)}}
+@keyframes kdbPulso{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+@keyframes kdbDestello{0%,58%,100%{opacity:0;transform:scale(.4) rotate(-14deg)}72%{opacity:1;transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){
+  #musicFab .kdb-orbit,#musicFab .kdb-orbit i,#musicFab .kdb-glow,#musicFab .kdb-spark,#musicFab .kdb-feather{animation:none!important}
+  .kdb-feather{transition:none}
+}
+
+
+/* ═══ Ronda 2 · fondo plano difuminado en cada sección ═══ */
+.vb{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;pointer-events:none}
+.vb.vb-esp{transform:scaleX(-1)}
+.vb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,#F7E7CE 0%,rgba(247,231,206,.18) 22%,rgba(247,231,206,.18) 78%,#F7E7CE 100%)}
+#scd,#scal,#sdc,#galeria,#regalos,#salbum,#srsvp,footer,.quote-sec{position:relative;isolation:isolate}
+html body .quote-sec,html body .cg-sec,html body .ls-sec{background:transparent!important}
+html body .quote-sec::before{display:none}
+html body .quote-text{color:var(--dark)!important;text-shadow:0 0 14px rgba(247,231,206,.9)}
+html body .quote-glyph{color:var(--accent);opacity:.35}
+/* lugar: botón dentro de la tarjeta de cristal */
+.rl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px;padding:10px 26px;border-radius:50px;background:#F6D5BC;color:#4A1F33;font:600 15px/1 'Cormorant Garamond',serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.rl-info{pointer-events:auto}
+/* dress code acuarela */
+.dc-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:360px;margin:22px auto 0}
+.dc-fig2{margin:0;text-align:center}
+.dc-fig2 img{display:block;width:100%;height:auto;transform-origin:50% 100%;animation:dcSway 6.5s ease-in-out infinite}
+.dc-fig2+.dc-fig2 img{animation-delay:-3.2s}
+.dc-fig2 figcaption{font:500 17px/1.3 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dark);margin-top:8px}
+@keyframes dcSway{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(.8deg)}}
+.dc-foto{display:none}
+.dc-duo.falta{display:none}
+.dc-duo.falta+.dc-foto{display:block}
+@media (prefers-reduced-motion:reduce){.dc-fig2 img{animation:none}}
 </style>
 </head>
 <body>
@@ -976,7 +1040,7 @@ html body #hero .hero-badge span{white-space:nowrap}
   <div class="ei-card" id="ei-card">
 
     <!-- Ornamento de uva -->
-    <div class="ei-card-orn" id="ei-orn"><canvas class="bola-viva bv-centro" data-size="78"></canvas></div>
+    <div class="ei-card-orn" id="ei-orn"></div>
 
     <!-- Eyebrow -->
     <div class="ei-card-eyebrow" id="ei-eyebrow">Chalco, Edo. Méx. · 2027</div>
@@ -1060,7 +1124,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- COUNTDOWN -->
   <section id="scd" class="rv">
-    <canvas class="bola-viva bv-izq" data-size="96"></canvas>
+    <div class="vb" style="background-image:url(bg-uvas.jpg)" aria-hidden="true"></div>
     <div class="eyebrow">¡Ya Falta Poco!</div>
     <h2 class="sec-title">Cuenta Regresiva</h2>
     <div class="cd-row">
@@ -1073,6 +1137,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- FRASE 1 -->
   <section class="quote-sec rv" aria-label="Frase inspiracional">
+    <div class="vb" style="background-image:url(bg-floral-1.jpg)" aria-hidden="true"></div>
     <span class="quote-glyph" aria-hidden="true">"</span>
     <p class="quote-text">No le tengas miedo a los años,<br>ni le tengas miedo a la vida.<br>Vive tus sueños y sé feliz.</p>
     <div class="quote-rule" aria-hidden="true">
@@ -1087,27 +1152,13 @@ html body #hero .hero-badge span{white-space:nowrap}
     <div class="rl-st">
       <div class="rl-pre"><div class="eyebrow">Celebración</div><h2 class="sec-title">El lugar</h2></div>
       <div class="rl-ph"></div><div class="rl-lit"></div><div class="rl-edge t"></div><div class="rl-edge b"></div>
-      <div class="rl-info"><div class="rl-lbl">Recepción · 5:00 pm</div><b>Coral Clubes Santa María</b><span>Chalco, Edo. de México</span></div>
-    </div>
-  </section>
-  <section id="slugar">
-    <div class="loc-card rv" id="lc1">
-      <div class="lt">Recepción</div>
-      <div class="ls">Fiesta de Cumpleaños</div>
-      <div class="lh">5:00 pm</div>
-      <p style="margin-top:10px;">Coral Clubes Santa María</p>
-      <p>Carr. Federal México-Cuautla Km 48.5, Fracc. Campestre</p>
-      <p>Santa María, Edo. de México · C.P. 56715</p>
-      <div class="map-wrap">
-        <iframe src="https://maps.google.com/maps?q=Coral+Clubes+Santa+Mar%C3%ADa+Carr.+Federal+M%C3%A9xico-Cuautla+Km+48.5&output=embed&z=15"
-          width="100%" height="200" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Coral Clubes Santa María"></iframe>
-      </div>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Coral%20Clubes%20Santa%20Mar%C3%ADa%2C%20Carr.%20Federal%20M%C3%A9xico-Cuautla%20Km%2048.5%2C%20Chalco%2C%20M%C3%A9x." target="_blank" rel="noopener">Ver ubicación</a>
+      <div class="rl-info"><div class="rl-lbl">Recepción · 5:00 pm</div><b>Coral Clubes Santa María</b><span>Chalco, Edo. de México</span><a class="rl-btn" href="https://www.google.com/maps/search/?api=1&query=Coral%20Clubes%20Santa%20Mar%C3%ADa%2C%20Carr.%20Federal%20M%C3%A9xico-Cuautla%20Km%2048.5%2C%20Chalco%2C%20M%C3%A9x." target="_blank" rel="noopener">Ver ubicación</a></div>
     </div>
   </section>
 
   <!-- CALENDAR -->
   <section class="rv cal-c" id="scal">
+    <div class="vb" style="background-image:url(bg-botanica.jpg)" aria-hidden="true"></div>
     <div class="eyebrow">No lo Olvides</div>
     <h2 class="sec-title">Guárdalo</h2>
     <p>Agrega el festejo a tu calendario</p>
@@ -1116,11 +1167,15 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- DRESS CODE -->
   <section class="rv" id="sdc">
-    <canvas class="bola-viva bv-der" data-size="88"></canvas>
+    <div class="vb" style="background-image:url(bg-floral-2.jpg)" aria-hidden="true"></div>
     <div class="eyebrow">Etiqueta</div>
     <h2 class="sec-title">Dress Code</h2>
     <div class="dc-note">80's y 90's</div>
     <div class="dc-warn">✦ &nbsp; Saca tu mejor look de la época &nbsp; ✦</div>
+    <div class="dc-duo" id="dcDuo">
+      <figure class="dc-fig2"><img src="./caballero.png" alt="Caballero" decoding="async" onerror="document.getElementById('dcDuo').classList.add('falta')"><figcaption>Caballero</figcaption></figure>
+      <figure class="dc-fig2"><img src="./dama.png" alt="Dama" decoding="async" onerror="document.getElementById('dcDuo').classList.add('falta')"><figcaption>Dama</figcaption></figure>
+    </div>
     <figure class="dc-foto"><img src="./dresscode.jpg" alt="Referencia de vestimenta" width="900" height="1350" decoding="async"></figure>
   </section>
 
@@ -1128,6 +1183,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- GALERÍA · carrusel 3D -->
 <section id="galeria" class="cg-sec">
+    <div class="vb" style="background-image:url(bg-gracia.jpg)" aria-hidden="true"></div>
   <div class="cg-head">
     <span class="cg-eyebrow">Momentos</span>
     <h2 class="cg-title">Galería</h2>
@@ -1157,6 +1213,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- FRASE 2 -->
   <section class="quote-sec rv" aria-label="Frase inspiracional">
+    <div class="vb" style="background-image:url(bg-floral-3.jpg)" aria-hidden="true"></div>
     <span class="quote-glyph" aria-hidden="true">"</span>
     <p class="quote-text">La mejor edad de la mujer,<br>es cuando deja de cumplir años<br>y comienza a cumplir sueños.</p>
     <div class="quote-rule" aria-hidden="true">
@@ -1168,6 +1225,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- MESA DE REGALOS · lluvia de sobres -->
 <section id="regalos" class="ls-sec">
+    <div class="vb vb-esp" style="background-image:url(bg-botanica.jpg)" aria-hidden="true"></div>
   <div class="ls-rain" id="ls-rain" aria-hidden="true"></div>
   <div class="ls-stage">
     <span class="ls-eyebrow">Con cariño</span>
@@ -1205,6 +1263,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- AVISO SOLO ADULTOS + ÁLBUM -->
   <section class="rv" id="salbum">
+    <div class="vb vb-esp" style="background-image:url(bg-uvas.jpg)" aria-hidden="true"></div>
 
     <!-- Álbum compartido -->
     <div class="eyebrow">Comparte tus Momentos</div>
@@ -1221,6 +1280,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
     <!-- RSVP -->
   <section id="srsvp" class="rv" style="text-align:center">
+    <div class="vb vb-esp" style="background-image:url(bg-floral-1.jpg)" aria-hidden="true"></div>
     <div class="eyebrow">Confirmación de Asistencia</div>
     <h2 class="sec-title">¿Me acompañas?</h2>
 
@@ -1269,7 +1329,7 @@ html body #hero .hero-badge span{white-space:nowrap}
 
   <!-- FOOTER -->
   <footer>
-    <canvas class="bola-viva bv-centro" data-size="84"></canvas>
+    <div class="vb vb-esp" style="background-image:url(bg-floral-2.jpg)" aria-hidden="true"></div>
     <div class="fn">Viry Álvarez</div>
     <div class="fd">13 · Febrero · 2027 · Chalco, Méx.</div>
     <div class="fc">Invitación creada por <a href="https://www.instagram.com/elysium.invitaciones" target="_blank" rel="noopener">@elysium.invitaciones</a></div>
@@ -1279,11 +1339,12 @@ html body #hero .hero-badge span{white-space:nowrap}
 
 <!-- MÚSICA / VINIL -->
 <button class="vinyl-btn" id="musicFab" type="button" aria-label="Reproducir música" aria-pressed="false">
-  <span class="vinyl-halo" aria-hidden="true"></span>
-  <span class="vinyl-spin" id="vinylDisc" aria-hidden="true"><span class="vinyl-disc"></span></span>
-  <span class="vinyl-shine" aria-hidden="true"></span>
-  <img class="vinyl-needle" src="assets/aguja.webp" alt="" width="46" height="72" draggable="false">
-  <span class="vinyl-needle-fb" aria-hidden="true"></span>
+  <span class="kdb-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="kdb-glow" aria-hidden="true"></span>
+  <span class="kdb-ball" aria-hidden="true"><canvas id="kdb-canvas"></canvas><span class="kdb-gloss"></span></span>
+  <span class="kdb-spark" aria-hidden="true"></span>
+  <span class="kdb-feather" aria-hidden="true"></span>
+  <span id="vinylDisc" hidden></span>
 </button>
 <audio id="bgAudio" loop preload="auto">
   <source src="./cancion.mp3" type="audio/mpeg">
@@ -1770,126 +1831,7 @@ fab.addEventListener('click', function(){
 })();
 
 </script>
-<script>
-(function(){
-  var cvs = [].slice.call(document.querySelectorAll('canvas.bola-viva'));
-  if (!cvs.length) return;
-  var PI = Math.PI, TAU = PI * 2, S = 200, ROWS = 21;
-  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Paleta: oscuro, medio, brillo, oro rosa, luces de pista */
-  var DK = [122,62,44], MD = [184,115,51], BR = [246,213,188], RG = [183,110,121], PK = [230,59,122], PU = [161,70,191];
 
-  var fuente = document.createElement('canvas'); fuente.width = fuente.height = S;
-  var fx = fuente.getContext('2d'); if (!fx) return;
-  var img = fx.createImageData(S, S), D = img.data;
-  var cT = Math.cos(-.3), sT = Math.sin(-.3), cB = Math.cos(.24), sB = Math.sin(.24);
-  function nrm(v){ var l = Math.hypot(v[0], v[1], v[2]); return [v[0]/l, v[1]/l, v[2]/l]; }
-  var L1 = nrm([-.52,-.62,.6]), L2 = nrm([.72,-.12,.68]), L3 = nrm([-.1,.78,.62]);
-  function azar(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
-
-  var filas = [], total = 0, r, f;
-  for (r = 0; r < ROWS; r++){
-    var lat = ((r + .5) / ROWS - .5) * PI, cols = Math.max(5, Math.round(ROWS * 2 * Math.cos(lat)));
-    filas.push({ cl: Math.cos(lat), sl: Math.sin(lat), cols: cols, base: total });
-    total += cols;
-  }
-  var R = new Float32Array(total), G = new Float32Array(total), B = new Float32Array(total);
-  var a1 = new Float32Array(total), a2 = new Float32Array(total), a3 = new Float32Array(total);
-  for (f = 0; f < total; f++){ a1[f] = azar(f + 1); a2[f] = azar(f * 2.3 + 7); a3[f] = azar(f * 3.7 + 19); }
-
-  var P = [], x, y;
-  for (y = 0; y < S; y++) for (x = 0; x < S; x++){
-    var nx = (x + .5) / S * 2 - 1, ny = (y + .5) / S * 2 - 1, q = nx * nx + ny * ny;
-    if (q >= 1) continue;
-    var nz = Math.sqrt(1 - q), rr = Math.sqrt(q);
-    var x1 = nx * cT - ny * sT, y1 = nx * sT + ny * cT;
-    var y2 = y1 * cB - nz * sB, z2 = y1 * sB + nz * cB;
-    var la = Math.asin(Math.max(-1, Math.min(1, y2))), fr = (la / PI + .5) * ROWS;
-    var ri = Math.min(ROWS - 1, Math.floor(fr)), fv = fr - ri;
-    P.push({ i: (y * S + x) * 4, f: filas[ri], lon: Math.atan2(x1, z2) / TAU,
-      ev: Math.min(1, Math.min(fv, 1 - fv) / .085), sh: .5 + .62 * Math.pow(nz, .75),
-      al: Math.min(1, (1 - rr) * S * .5) * 255 });
-  }
-
-  function pinta(t){
-    var k, c, w, id, l;
-    for (k = 0; k < ROWS; k++){
-      w = filas[k];
-      for (c = 0; c < w.cols; c++){
-        id = w.base + c; l = (c + .5) / w.cols * TAU + t;
-        var jx = (a1[id] - .5) * .24, jy = (a2[id] - .5) * .24;
-        var gx = w.cl * Math.sin(l) + jx, fy0 = w.sl + jy, fz0 = w.cl * Math.cos(l);
-        var gy = fy0 * cB + fz0 * sB, gz = -fy0 * sB + fz0 * cB;
-        var vx = gx * cT + gy * sT, vy = -gx * sT + gy * cT;
-        var d1 = Math.max(0, vx*L1[0] + vy*L1[1] + gz*L1[2]);
-        var d2 = Math.max(0, vx*L2[0] + vy*L2[1] + gz*L2[2]);
-        var d3 = Math.max(0, vx*L3[0] + vy*L3[1] + gz*L3[2]);
-        var s1 = Math.pow(d1, 26) * 1.5, s2 = Math.pow(d2, 34) * 1.05, s3 = Math.pow(d3, 18) * .38;
-        var amb = Math.min(1, .12 + a3[id] * a3[id] * .8 + (a1[id] > .86 ? .22 : 0));
-        /* base cobre: oscuro -> medio según ambiente; brillo champán por el foco 1; oro rosa por el 2 */
-        var rr_ = DK[0] + (MD[0]-DK[0]) * amb + s1 * BR[0] + s2 * RG[0] * 1.2 + s3 * BR[0];
-        var gg_ = DK[1] + (MD[1]-DK[1]) * amb + s1 * BR[1] + s2 * RG[1] * 1.2 + s3 * BR[1];
-        var bb_ = DK[2] + (MD[2]-DK[2]) * amb + s1 * BR[2] + s2 * RG[2] * 1.2 + s3 * BR[2];
-        /* luces de pista: pocas facetas rosa / violeta, solo cuando les pega el foco */
-        if (a2[id] > .93){ var m = .35 + s2 * 1.4 + s1 * .5; rr_ = rr_ * .5 + PK[0] * m; gg_ = gg_ * .5 + PK[1] * m; bb_ = bb_ * .5 + PK[2] * m; }
-        else if (a1[id] > .955){ var m2 = .3 + s1 * 1.2 + s3; rr_ = rr_ * .5 + PU[0] * m2; gg_ = gg_ * .5 + PU[1] * m2; bb_ = bb_ * .5 + PU[2] * m2; }
-        R[id] = rr_; G[id] = gg_; B[id] = bb_;
-      }
-    }
-    var giro = t / TAU, n;
-    for (n = 0; n < P.length; n++){
-      var p = P[n], h = p.f, u = p.lon - giro;
-      u -= Math.floor(u);
-      var cc = u * h.cols, ci = Math.floor(cc), fu = cc - ci;
-      var eu = Math.min(1, Math.min(fu, 1 - fu) / .075);
-      var mi = h.base + (ci >= h.cols ? 0 : ci);
-      var g = (.2 + .8 * Math.min(eu, p.ev)) * p.sh, o = p.i;
-      D[o] = Math.min(255, R[mi] * g + 6); D[o+1] = Math.min(255, G[mi] * g + 3); D[o+2] = Math.min(255, B[mi] * g + 3);
-      D[o+3] = p.al;
-    }
-    fx.putImageData(img, 0, 0);
-  }
-
-  /* Cada canvas.bola-viva se envuelve en un span con sus mismas clases (permite ::before del hilo y destellos) */
-  var bolas = cvs.map(function(cv, i){
-    var s = parseInt(cv.getAttribute('data-size'), 10) || 120;
-    var w = document.createElement('span');
-    w.className = cv.className; w.style.setProperty('--s', s + 'px'); w.setAttribute('aria-hidden', 'true');
-    cv.className = 'bv-cv'; cv.width = cv.height = S; cv.removeAttribute('data-size');
-    cv.parentNode.insertBefore(w, cv); w.appendChild(cv);
-    w.insertAdjacentHTML('beforeend', '<i class="bv-flare"></i><i class="bv-flare"></i>');
-    var c = cv.getContext('2d');
-    if (i % 2) c.setTransform(-1, 0, 0, 1, S, 0);   /* la siguiente gira al lado contrario */
-    return { el: cv, ctx: c, ve: false };
-  });
-  function copia(todas){
-    bolas.forEach(function(b){
-      if (!todas && !b.ve) return;
-      b.ctx.clearRect(0, 0, S, S); b.ctx.drawImage(fuente, 0, 0);
-    });
-  }
-  var th = 1.4, raf = 0, last = 0;
-  pinta(th); copia(true);
-  if (RM || !('IntersectionObserver' in window)) return;
-  function hay(){ return bolas.some(function(b){ return b.ve; }); }
-  function loop(now){
-    raf = 0;
-    if (document.hidden || !hay()) { last = 0; return; }
-    var dt = last ? Math.min((now - last) / 1000, .05) : .016; last = now;
-    th = (th + .46 * dt) % TAU;
-    pinta(th); copia(false);
-    raf = requestAnimationFrame(loop);
-  }
-  function arranca(){ if (!raf && !document.hidden && hay()) raf = requestAnimationFrame(loop); }
-  var io = new IntersectionObserver(function(E){
-    E.forEach(function(e){ bolas.forEach(function(b){ if (b.el === e.target) b.ve = e.isIntersecting; }); });
-    arranca();
-  }, { rootMargin: '40px 0px' });
-  bolas.forEach(function(b){ io.observe(b.el); });
-  document.addEventListener('visibilitychange', arranca);
-})();
-
-</script>
 <script>
 (function(){
   var scene=document.getElementById('cg-scene'),ring=document.getElementById('cg-ring');
@@ -2337,64 +2279,7 @@ fab.addEventListener('click', function(){
 
 })();
 </script>
-<script>
-(function(){
-  'use strict';
-  var btn=document.getElementById('musicFab');
-  if(!btn||btn.__vinyloInit) return;
-  btn.__vinyloInit=true;
-  var spin=btn.querySelector('.vinyl-spin'),needle=btn.querySelector('.vinyl-needle');
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var on=false,rafId=0,brakeTimer=0;
-  if(needle){
-    var fail=function(){btn.classList.add('no-needle-img');};
-    needle.addEventListener('error',fail);
-    if(needle.complete&&needle.naturalWidth===0)fail();
-  }
-  function getAnim(){
-    if(!spin||!spin.getAnimations)return null;
-    var a=spin.getAnimations();
-    for(var i=0;i<a.length;i++){if(a[i].animationName==='vinylSpin')return a[i];}
-    return null;
-  }
-  /* arranque suave y frenado con inercia */
-  function ramp(to,ms,done){
-    var a=getAnim();
-    if(!a||reduce){if(done)done();return;}
-    cancelAnimationFrame(rafId);
-    var from=a.playbackRate,t0=performance.now();
-    (function step(now){
-      var k=Math.min(1,(now-t0)/ms);
-      var e=to<from?1-Math.pow(1-k,2.4):k*k*(3-2*k);
-      a.playbackRate=Math.max(0.001,from+(to-from)*e);
-      if(k<1){rafId=requestAnimationFrame(step);}else if(done){done();}
-    })(t0);
-  }
-  function stopBrake(){btn.classList.remove('is-braking');var a=getAnim();if(a)a.playbackRate=1;}
-  function setOn(v){
-    v=!!v;if(v===on)return;on=v;clearTimeout(brakeTimer);
-    btn.setAttribute('aria-label',on?'Pausar música':'Reproducir música');
-    btn.setAttribute('aria-pressed',on?'true':'false');
-    if(on){
-      btn.classList.remove('is-braking');
-      var a0=getAnim();if(a0&&!reduce)a0.playbackRate=0.05;
-      ramp(1,500);
-    }else{
-      btn.classList.add('is-braking');
-      ramp(0.02,1300,stopBrake);
-      brakeTimer=setTimeout(stopBrake,1600);
-    }
-  }
-  /* fuente de verdad: la clase .is-playing que ya pone la función de audio existente */
-  new MutationObserver(function(list){
-    var was=/ is-playing /.test(' '+(list[0].oldValue||'')+' ');
-    var now=btn.classList.contains('is-playing');
-    if(was!==now)setOn(now);
-  }).observe(btn,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
-  setOn(btn.classList.contains('is-playing'));
-})();
 
-</script>
 <script>
 /* F · el lugar se abre con un filo de luz (scroll) */
 (function(){var s=document.getElementById('subic');if(!s)return;var st=s.querySelector('.rl-st');
@@ -2483,6 +2368,120 @@ addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(up)}
     })
     .catch(function(){});
 })();
+</script>
+<script>
+/* Bola disco en tiempo real: cada espejo calcula su reflejo según su ángulo.
+   Arranca y frena con inercia; no consume nada mientras está quieta u oculta. */
+function crearMotorBola(cv, S, ROWS){
+  var PI = Math.PI, TAU = PI * 2;
+  cv.width = cv.height = S;
+  var ctx = cv.getContext('2d');
+  if (!ctx) return null;
+  var img = ctx.createImageData(S, S), D = img.data;
+  var cT = Math.cos(-.3), sT = Math.sin(-.3), cB = Math.cos(.24), sB = Math.sin(.24);
+  function len(v){ var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
+  var L1 = len([-.52, -.62, .6]), L2 = len([.72, -.12, .68]), L3 = len([-.1, .78, .62]);
+  function azar(n){ var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+  /* Espejos por fila */
+  var filas = [], total = 0;
+  for (var r = 0; r < ROWS; r++){
+    var lat = ((r + .5) / ROWS - .5) * PI, cols = Math.max(5, Math.round(ROWS * 2 * Math.cos(lat)));
+    filas.push({ lat: lat, cl: Math.cos(lat), sl: Math.sin(lat), cols: cols, base: total });
+    total += cols;
+  }
+  var R = new Float32Array(total), G = new Float32Array(total), B = new Float32Array(total);
+  var a1 = new Float32Array(total), a2 = new Float32Array(total), a3 = new Float32Array(total);
+  for (var f = 0; f < total; f++){ a1[f] = azar(f + 1); a2[f] = azar(f * 2.3 + 7); a3[f] = azar(f * 3.7 + 19); }
+
+  /* Tabla por píxel: se calcula una sola vez */
+  var P = [];
+  for (var y = 0; y < S; y++) for (var x = 0; x < S; x++){
+    var nx = (x + .5) / S * 2 - 1, ny = (y + .5) / S * 2 - 1, q = nx * nx + ny * ny;
+    if (q >= 1) continue;
+    var nz = Math.sqrt(1 - q), rr = Math.sqrt(q);
+    var x1 = nx * cT - ny * sT, y1 = nx * sT + ny * cT;
+    var y2 = y1 * cB - nz * sB, z2 = y1 * sB + nz * cB;
+    var la = Math.asin(Math.max(-1, Math.min(1, y2))), fr = (la / PI + .5) * ROWS;
+    var ri = Math.min(ROWS - 1, Math.floor(fr)), fv = fr - ri;
+    var ev = Math.min(1, Math.min(fv, 1 - fv) / .085);
+    var bordeA = Math.min(1, (1 - rr) * S * .5);
+    P.push({ i: (y * S + x) * 4, f: filas[ri], lon: Math.atan2(x1, z2) / TAU, ev: ev,
+      sh: .5 + .62 * Math.pow(nz, .75), al: bordeA * 255 });
+  }
+
+  function pinta(t){
+    for (var k = 0; k < ROWS; k++){
+      var w = filas[k];
+      for (var c = 0; c < w.cols; c++){
+        var id = w.base + c, l = (c + .5) / w.cols * TAU + t;
+        /* Normal del espejo con su pequeña inclinación propia */
+        var jx = (a1[id] - .5) * .24, jy = (a2[id] - .5) * .24;
+        var fx = w.cl * Math.sin(l) + jx, fy0 = w.sl + jy, fz0 = w.cl * Math.cos(l);
+        var fy = fy0 * cB + fz0 * sB, fz = -fy0 * sB + fz0 * cB;
+        var vx = fx * cT + fy * sT, vy = -fx * sT + fy * cT;
+        var d1 = Math.max(0, vx * L1[0] + vy * L1[1] + fz * L1[2]);
+        var d2 = Math.max(0, vx * L2[0] + vy * L2[1] + fz * L2[2]);
+        var d3 = Math.max(0, vx * L3[0] + vy * L3[1] + fz * L3[2]);
+        var s1 = Math.pow(d1, 26) * 1.5, s2 = Math.pow(d2, 34) * 1.05, s3 = Math.pow(d3, 18) * .34;
+        var ambiente = .1 + a3[id] * a3[id] * .56 + (a1[id] > .86 ? .24 : 0);
+        var gris = ambiente + s1;
+        R[id] = (gris * 232 + s2 * 255 + s3 * 248);
+        G[id] = (gris * 224 + s2 * 142 + s3 * 150);
+        B[id] = (gris * 230 + s2 * 192 + s3 * 196);
+        if (a2[id] > .74){ R[id] += 42 * ambiente + 14; G[id] -= 8; B[id] += 18 * ambiente + 4; }
+      }
+    }
+    var giro = t / TAU;
+    for (var n = 0; n < P.length; n++){
+      var p = P[n], h = p.f, u = p.lon - giro;   /* el mosaico viaja con la bola */
+      u = u - Math.floor(u);
+      var cc = u * h.cols, ci = Math.floor(cc), fu = cc - ci;
+      var eu = Math.min(1, Math.min(fu, 1 - fu) / .075);
+      var m = h.base + (ci >= h.cols ? 0 : ci);
+      var g = (.2 + .8 * Math.min(eu, p.ev)) * p.sh, o = p.i;
+      D[o] = Math.min(255, R[m] * g + 7);
+      D[o + 1] = Math.min(255, G[m] * g + 4);
+      D[o + 2] = Math.min(255, B[m] * g + 7);
+      D[o + 3] = p.al;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  return pinta;
+}
+
+function initBola(){
+  var btn = document.getElementById('musicFab'), cv = document.getElementById('kdb-canvas');
+  if (!btn || !cv || cv.dataset.on) return;
+  cv.dataset.on = '1';
+  var pinta = crearMotorBola(cv, 132, 15);
+  if (!pinta) return;
+  var TAU = Math.PI * 2, RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var th = .6, vel = 0, meta = 0, last = 0, raf = 0, VEL = .92;
+  function loop(now){
+    raf = 0;
+    if (document.hidden) { last = 0; return; }
+    var dt = last ? Math.min((now - last) / 1000, .05) : .016;
+    last = now;
+    vel += (meta - vel) * (1 - Math.exp(-dt / (meta ? .55 : .85)));
+    if (!meta && vel < .012) { vel = 0; last = 0; return; }
+    th = (th + vel * dt) % TAU;
+    pinta(th);
+    raf = requestAnimationFrame(loop);
+  }
+  function arranca(){ if (!raf && !RM) { last = 0; raf = requestAnimationFrame(loop); } }
+  function sync(){
+    meta = btn.classList.contains('is-playing') ? VEL : 0;
+    if (meta || vel) arranca();
+  }
+  new MutationObserver(sync).observe(btn, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) sync(); });
+  pinta(th);
+  sync();
+}
+
+initBola();
 </script>
 </body>
 </html>
