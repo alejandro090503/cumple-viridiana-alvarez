@@ -10,11 +10,11 @@
 <meta property="og:url"          content="https://cumple-viridiana-alvarez.vercel.app/">
 <meta property="og:title"        content="Viry · 40 Años · 13 Febrero 2027">
 <meta property="og:description"  content="¡Celebra conmigo mis 40! Te espero el 13 de febrero en Chalco.">
-<meta property="og:image"        content="https://cumple-viridiana-alvarez.vercel.app/header-inv.jpg">
+<meta property="og:image"        content="https://cumple-viridiana-alvarez.vercel.app/og-image.jpg?v=2">
 <meta property="og:image:width"  content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:image"       content="https://cumple-viridiana-alvarez.vercel.app/header-inv.jpg">
+<meta name="twitter:image"       content="https://cumple-viridiana-alvarez.vercel.app/og-image.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&display=swap" rel="stylesheet">
@@ -1029,12 +1029,34 @@ html body .quote-glyph{color:var(--accent);opacity:.35}
 .dc-duo.falta{display:none}
 .dc-duo.falta+.dc-foto{display:block}
 @media (prefers-reduced-motion:reduce){.dc-fig2 img{animation:none}}
+
+/* ═══ Ronda 3 ═══ */
+/* sobre: imagen de Gemini (el video de Flow se monta cuando llegue) */
+html body #envelope-screen{background:#F7E7CE url(sobre.jpg) center/cover no-repeat}
+html body #ei-particles{display:none}
+html body .ei-card{position:absolute;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;background:transparent;border:0;box-shadow:none;padding:0}
+html body .ei-card>*:not(.envelope-hint){display:none!important}
+html body .envelope-hint{margin:0;padding:12px 26px;border-radius:40px;background:rgba(247,231,206,.82);color:#4A1F33;font-size:14px;font-weight:600;letter-spacing:.32em;box-shadow:0 8px 24px -10px rgba(74,31,51,.45)}
+html body .envelope-hint::after{display:none}
+/* hero: edad y nombre al centro, más grandes */
+html body #hero{justify-content:center}
+html body #hero .hero-bottom{margin:auto 0;padding:0 22px;transform:translateY(-2vh)}
+html body #hero .hero-number{font-size:clamp(124px,40vw,176px);font-weight:400;line-height:.9;letter-spacing:-4px;margin-bottom:0}
+html body #hero .hero-years-label{font-size:18px;letter-spacing:.6em;margin:6px 0 10px;font-weight:600}
+html body #hero .hero-names{font-size:clamp(58px,18vw,78px);line-height:1;margin-bottom:22px}
+html body #hero .hero-eyebrow{font-size:15px;font-weight:600;margin-bottom:14px}
+html body #hero .hero-veil{background:radial-gradient(70% 42% at 50% 48%,rgba(40,14,28,.38),rgba(40,14,28,0) 70%),linear-gradient(to bottom,rgba(40,14,28,.3) 0%,rgba(40,14,28,0) 20%,rgba(155,75,105,0) 70%,rgba(155,75,105,.55) 88%,rgba(155,75,105,0) 100%)!important}
+
+html body .envelope-hint{opacity:1!important}
+#envVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:1}
+html body .ei-card{z-index:2}
 </style>
 </head>
 <body>
 
 <!-- INTRO SCREEN -->
 <div id="envelope-screen" role="button" aria-label="Toca para abrir tu invitación">
+  <video id="envVid" muted playsinline preload="auto" src="vid/sobre.mp4" aria-hidden="true"></video>
   <div id="ei-particles" aria-hidden="true"></div>
 
   <div class="ei-card" id="ei-card">
@@ -1225,7 +1247,7 @@ html body .quote-glyph{color:var(--accent);opacity:.35}
 
   <!-- MESA DE REGALOS · lluvia de sobres -->
 <section id="regalos" class="ls-sec">
-    <div class="vb vb-esp" style="background-image:url(bg-botanica.jpg)" aria-hidden="true"></div>
+    <div class="vb" style="background-image:url(bg-regalos.jpg)" aria-hidden="true"></div>
   <div class="ls-rain" id="ls-rain" aria-hidden="true"></div>
   <div class="ls-stage">
     <span class="ls-eyebrow">Con cariño</span>
@@ -1263,7 +1285,7 @@ html body .quote-glyph{color:var(--accent);opacity:.35}
 
   <!-- AVISO SOLO ADULTOS + ÁLBUM -->
   <section class="rv" id="salbum">
-    <div class="vb vb-esp" style="background-image:url(bg-uvas.jpg)" aria-hidden="true"></div>
+    <div class="vb" style="background-image:url(bg-album.jpg)" aria-hidden="true"></div>
 
     <!-- Álbum compartido -->
     <div class="eyebrow">Comparte tus Momentos</div>
@@ -1280,7 +1302,7 @@ html body .quote-glyph{color:var(--accent);opacity:.35}
 
     <!-- RSVP -->
   <section id="srsvp" class="rv" style="text-align:center">
-    <div class="vb vb-esp" style="background-image:url(bg-floral-1.jpg)" aria-hidden="true"></div>
+    <div class="vb" style="background-image:url(bg-rsvp.jpg)" aria-hidden="true"></div>
     <div class="eyebrow">Confirmación de Asistencia</div>
     <h2 class="sec-title">¿Me acompañas?</h2>
 
@@ -1329,7 +1351,7 @@ html body .quote-glyph{color:var(--accent);opacity:.35}
 
   <!-- FOOTER -->
   <footer>
-    <div class="vb vb-esp" style="background-image:url(bg-floral-2.jpg)" aria-hidden="true"></div>
+    <div class="vb" style="background-image:url(bg-pie.jpg)" aria-hidden="true"></div>
     <div class="fn">Viry Álvarez</div>
     <div class="fd">13 · Febrero · 2027 · Chalco, Méx.</div>
     <div class="fc">Invitación creada por <a href="https://www.instagram.com/elysium.invitaciones" target="_blank" rel="noopener">@elysium.invitaciones</a></div>
@@ -1451,8 +1473,22 @@ gsap.registerPlugin(ScrollTrigger);
     gsap.to(wrap,      {opacity:1, duration:2.2, delay:0.5, ease:'power1.inOut'});
   }
 
-  envScreen.addEventListener('click', openEnvelope);
-  envScreen.addEventListener('touchstart', function(e){ e.preventDefault(); openEnvelope(); }, {passive:false});
+  /* sobre en video (Flow): reproduce y al final se funde a la invitación */
+  var envVid = document.getElementById('envVid'), vidGo = false;
+  function startEnv(){
+    if(vidGo) return; vidGo = true;
+    try{ audio.volume = 1; audio.play().catch(function(){}); }catch(e){}
+    gsap.to(hint, {autoAlpha:0, duration:.4});
+    var fin = function(){ openEnvelope(); };
+    if(!envVid){ fin(); return; }
+    envVid.addEventListener('playing', function(){ gsap.to(envVid, {opacity:1, duration:.25}); }, {once:true});
+    envVid.addEventListener('timeupdate', function(){ if(envVid.duration && envVid.currentTime >= envVid.duration - 1.6) fin(); });
+    envVid.addEventListener('ended', fin, {once:true});
+    setTimeout(fin, 11000);
+    var pr = envVid.play(); if(pr && pr.catch) pr.catch(fin);
+  }
+  envScreen.addEventListener('click', startEnv);
+  envScreen.addEventListener('touchstart', function(e){ e.preventDefault(); startEnv(); }, {passive:false});
 }());
 
 /* ══════════════════════════════════════
