@@ -1050,6 +1050,58 @@ html body #hero .hero-veil{background:radial-gradient(70% 42% at 50% 48%,rgba(40
 html body .envelope-hint{opacity:1!important}
 #envVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;z-index:1}
 html body .ei-card{z-index:2}
+
+/* ═══ Ronda 4 ═══ */
+/* El lugar: card premium con borde de brillo (estilo Kiara, versión clara) */
+.lug-sec{position:relative;isolation:isolate;padding:76px 22px 80px;text-align:center}
+.lug-card{position:relative;max-width:380px;margin:26px auto 0;border-radius:20px;padding:14px 14px 28px;
+  background:linear-gradient(152deg,rgba(255,255,255,.82) 0%,rgba(255,250,242,.62) 40%,rgba(246,213,188,.42) 100%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 26px 50px -22px rgba(74,31,51,.42),0 0 38px -10px rgba(183,110,121,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+.lug-card>*:not(.kx-rim):not(.kx-sheen):not(.kx-line){position:relative;z-index:4}
+.kx-rim{position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;overflow:hidden;pointer-events:none;z-index:3;
+  background:linear-gradient(138deg,#fff 0%,#F6D5BC 8%,#B76E79 22%,rgba(183,110,121,.45) 42%,rgba(184,115,51,.5) 62%,#D9A58A 84%,#FFF1E6 95%,#fff 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.kx-rim i{position:absolute;left:50%;top:50%;width:175%;aspect-ratio:1;margin:-87.5% 0 0 -87.5%;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 150deg,rgba(255,236,224,.35) 166deg,#fff 179deg,rgba(255,255,255,0) 183deg,transparent 330deg,rgba(255,236,224,.3) 348deg,#fff 359deg,transparent 360deg);
+  animation:kxSpin 11s linear infinite}
+@keyframes kxSpin{to{transform:rotate(360deg)}}
+.kx-line{position:absolute;inset:7px;border-radius:14px;pointer-events:none;z-index:2;border:1px solid rgba(183,110,121,.28)}
+.kx-sheen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:5}
+.kx-sheen i{position:absolute;top:-30%;bottom:-30%;left:0;width:46%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.08) 30%,rgba(255,255,255,.38) 49%,rgba(255,255,255,.1) 56%,transparent);
+  transform:translateX(-140%) skewX(-16deg);animation:kxGlass 11s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes kxGlass{0%,62%{transform:translateX(-140%) skewX(-16deg)}88%,100%{transform:translateX(340%) skewX(-16deg)}}
+.lug-foto{border-radius:13px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 10px 24px -14px rgba(74,31,51,.5)}
+.lug-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.lug-lbl{margin-top:20px;font:600 13px/1 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:#9b4b69}
+.lug-nom{display:block;margin-top:10px;font:500 27px/1.15 'Cormorant Garamond',serif;color:#4A1F33}
+.lug-dir{display:block;margin-top:8px;font:italic 500 17px/1.45 'Cormorant Garamond',serif;color:#4A2A36}
+.lug-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:20px;padding:12px 30px;border-radius:50px;
+  background:linear-gradient(135deg,#9b4b69,#7a3550);color:#FFF7EC;font:600 14px/1 'Cormorant Garamond',serif;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;
+  box-shadow:0 10px 22px -10px rgba(74,31,51,.6)}
+@media (prefers-reduced-motion:reduce){.kx-rim i,.kx-sheen i{animation:none}}
+
+/* Dress code: misma altura para los dos dibujos */
+html body .dc-duo{display:flex;justify-content:center;align-items:flex-end;gap:10px;max-width:none}
+html body .dc-fig2 img{width:auto;height:clamp(260px,74vw,360px);margin:0 auto}
+
+/* Lluvia de sobres: flores que se mecen con el viento */
+.vb-viento{background:none!important}
+.vb-viento i{position:absolute;inset:0;background:var(--bgv) center/cover no-repeat;will-change:transform}
+.vb-viento .vt-base{
+  -webkit-mask-image:radial-gradient(ellipse 80% 42% at 0 0,transparent 55%,#000 100%),radial-gradient(ellipse 80% 42% at 100% 100%,transparent 55%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(ellipse 80% 42% at 0 0,transparent 55%,#000 100%),radial-gradient(ellipse 80% 42% at 100% 100%,transparent 55%,#000 100%);
+  mask-composite:intersect}
+.vb-viento .vt-tl{transform-origin:0 0;animation:vtA 7s ease-in-out infinite;
+  -webkit-mask-image:radial-gradient(ellipse 80% 42% at 0 0,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 80% 42% at 0 0,#000 55%,transparent 100%)}
+.vb-viento .vt-br{transform-origin:100% 100%;animation:vtB 8s ease-in-out -2.5s infinite;
+  -webkit-mask-image:radial-gradient(ellipse 80% 42% at 100% 100%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 80% 42% at 100% 100%,#000 55%,transparent 100%)}
+@keyframes vtA{0%,100%{transform:rotate(0) skewX(0)}30%{transform:rotate(1.3deg) skewX(.8deg)}52%{transform:rotate(.4deg) skewX(.2deg)}76%{transform:rotate(1.7deg) skewX(1deg)}}
+@keyframes vtB{0%,100%{transform:rotate(0) skewX(0)}28%{transform:rotate(-1.2deg) skewX(-.7deg)}55%{transform:rotate(-.3deg)}80%{transform:rotate(-1.6deg) skewX(-.9deg)}}
+@media (prefers-reduced-motion:reduce){.vb-viento i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1170,11 +1222,19 @@ html body .ei-card{z-index:2}
   </section>
 
   <!-- UBICACIÓN · F filo de luz -->
-  <section class="rl-sec" id="subic" aria-label="El lugar">
-    <div class="rl-st">
-      <div class="rl-pre"><div class="eyebrow">Celebración</div><h2 class="sec-title">El lugar</h2></div>
-      <div class="rl-ph"></div><div class="rl-lit"></div><div class="rl-edge t"></div><div class="rl-edge b"></div>
-      <div class="rl-info"><div class="rl-lbl">Recepción · 5:00 pm</div><b>Coral Clubes Santa María</b><span>Chalco, Edo. de México</span><a class="rl-btn" href="https://www.google.com/maps/search/?api=1&query=Coral%20Clubes%20Santa%20Mar%C3%ADa%2C%20Carr.%20Federal%20M%C3%A9xico-Cuautla%20Km%2048.5%2C%20Chalco%2C%20M%C3%A9x." target="_blank" rel="noopener">Ver ubicación</a></div>
+  <section class="lug-sec rv" id="slugar" aria-label="El lugar">
+    <div class="vb" style="background-image:url(bg-floral-3.jpg)" aria-hidden="true"></div>
+    <div class="eyebrow">Celebración</div>
+    <h2 class="sec-title">El lugar</h2>
+    <div class="lug-card">
+      <span class="kx-rim" aria-hidden="true"><i></i></span>
+      <span class="kx-sheen" aria-hidden="true"><i></i></span>
+      <span class="kx-line" aria-hidden="true"></span>
+      <div class="lug-foto"><img src="lugar.jpg" alt="Coral Clubes Santa María" loading="eager" decoding="async"></div>
+      <div class="lug-lbl">Recepción · 5:00 pm</div>
+      <b class="lug-nom">Coral Clubes Santa María</b>
+      <span class="lug-dir">Carr. Federal México-Cuautla Km 48.5<br>Chalco, Edo. de México</span>
+      <a class="lug-btn" href="https://www.google.com/maps/search/?api=1&query=Coral%20Clubes%20Santa%20Mar%C3%ADa%2C%20Carr.%20Federal%20M%C3%A9xico-Cuautla%20Km%2048.5%2C%20Chalco%2C%20M%C3%A9x." target="_blank" rel="noopener">Ver ubicación</a>
     </div>
   </section>
 
@@ -1204,33 +1264,6 @@ html body .ei-card{z-index:2}
   
 
   <!-- GALERÍA · carrusel 3D -->
-<section id="galeria" class="cg-sec">
-    <div class="vb" style="background-image:url(bg-gracia.jpg)" aria-hidden="true"></div>
-  <div class="cg-head">
-    <span class="cg-eyebrow">Momentos</span>
-    <h2 class="cg-title">Galería</h2>
-    <div class="cg-rule"></div>
-  </div>
-  <div class="cg-scene" id="cg-scene">
-    <div class="cg-ring" id="cg-ring">
-      <div class="cg-card" data-i="1"><div class="cg-face"><img src="./foto-1.jpg" alt="Viry, foto 1" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-1.jpg)"></div></div>
-      <div class="cg-card" data-i="2"><div class="cg-face"><img src="./foto-2.jpg" alt="Viry, foto 2" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-2.jpg)"></div></div>
-      <div class="cg-card" data-i="3"><div class="cg-face"><img src="./foto-3.jpg" alt="Viry, foto 3" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-3.jpg)"></div></div>
-      <div class="cg-card" data-i="4"><div class="cg-face"><img src="./foto-4.jpg" alt="Viry, foto 4" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-4.jpg)"></div></div>
-      <div class="cg-card" data-i="5"><div class="cg-face"><img src="./foto-5.jpg" alt="Viry, foto 5" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-5.jpg)"></div></div>
-      <div class="cg-card" data-i="6"><div class="cg-face"><img src="./foto-6.jpg" alt="Viry, foto 6" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-6.jpg)"></div></div>
-      <div class="cg-card" data-i="7"><div class="cg-face"><img src="./foto-7.jpg" alt="Viry, foto 7" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-7.jpg)"></div></div>
-      <div class="cg-card" data-i="8"><div class="cg-face"><img src="./foto-8.jpg" alt="Viry, foto 8" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-8.jpg)"></div></div>
-      <div class="cg-card" data-i="9"><div class="cg-face"><img src="./foto-9.jpg" alt="Viry, foto 9" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-9.jpg)"></div></div>
-      <div class="cg-card" data-i="10"><div class="cg-face"><img src="./foto-10.jpg" alt="Viry, foto 10" decoding="async"></div><div class="cg-refl" style="background-image:url(./foto-10.jpg)"></div></div>
-    </div>
-  </div>
-  <p class="cg-hint">Desliza para girar · toca para ampliar</p>
-  <div class="cg-lb" id="cg-lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
-    <button class="cg-lb-x" id="cg-lb-x" type="button" aria-label="Cerrar">&times;</button>
-    <img id="cg-lb-img" alt="">
-  </div>
-</section>
 
 
   <!-- FRASE 2 -->
@@ -1247,7 +1280,7 @@ html body .ei-card{z-index:2}
 
   <!-- MESA DE REGALOS · lluvia de sobres -->
 <section id="regalos" class="ls-sec">
-    <div class="vb" style="background-image:url(bg-regalos.jpg)" aria-hidden="true"></div>
+    <div class="vb vb-viento" style="--bgv:url(bg-regalos.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-br"></i></div>
   <div class="ls-rain" id="ls-rain" aria-hidden="true"></div>
   <div class="ls-stage">
     <span class="ls-eyebrow">Con cariño</span>
