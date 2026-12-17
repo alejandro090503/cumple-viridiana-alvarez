@@ -1140,6 +1140,24 @@ html body #hero .hero-badge span{color:#7A3E2C!important}
 
 html body #scd>.lp-seda,html body #sdc>.lp-seda,html body #srsvp>.lp-seda{position:absolute!important;inset:0;width:100%;height:100%;z-index:-2!important}
 html body #scd>.lp-sfade,html body #sdc>.lp-sfade,html body #srsvp>.lp-sfade{position:absolute!important;z-index:-1!important}
+
+/* Mi familia */
+.fam-sec{position:relative;isolation:isolate;padding:76px 22px 80px;text-align:center}
+.fam-card{position:relative;max-width:380px;margin:24px auto 0;border-radius:20px;padding:30px 22px 28px;
+  background:linear-gradient(152deg,rgba(255,255,255,.82),rgba(255,250,242,.62) 45%,rgba(246,213,188,.42));
+  box-shadow:0 26px 50px -22px rgba(74,31,51,.42),0 0 38px -10px rgba(183,110,121,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+.fam-card>ul,.fam-card>p{position:relative;z-index:4}
+.fam-card ul{list-style:none;margin:0;padding:0}
+.fam-card li{padding:13px 0;border-bottom:1px solid rgba(183,110,121,.22)}
+.fam-card li:last-child{border-bottom:0}
+.fam-card li b{display:block;font:600 19px/1.25 'Cormorant Garamond',serif;letter-spacing:.06em;color:#4A1F33}
+.fam-card li span{display:block;margin-top:4px;font:italic 500 16px/1.35 'Cormorant Garamond',serif;color:#9b4b69}
+.fam-todos{margin:18px 0 0;font:600 15px/1.5 'Cormorant Garamond',serif;letter-spacing:.2em;color:#7A3E2C}
+/* paleta del dress code */
+.dc-pal{text-align:center;margin:-8px 0 22px;position:relative;z-index:1}
+.dc-pal-t{display:block;font:italic 500 15px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;color:#4A2A36;margin-bottom:12px}
+.dc-pal div{display:flex;justify-content:center;gap:14px}
+.dc-pal i{width:40px;height:40px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,247,236,.9),0 0 0 4px rgba(183,110,121,.45),0 8px 16px -8px rgba(74,31,51,.5)}
 </style>
 </head>
 <body>
@@ -1261,6 +1279,17 @@ html body #scd>.lp-sfade,html body #sdc>.lp-sfade,html body #srsvp>.lp-sfade{pos
   </section>
 
   <!-- UBICACIÓN · F filo de luz -->
+  <section class="fam-sec rv" id="sfam" aria-label="Mi familia">
+    <div class="vb vb-viento" style="--bgv:url(bg-floral-1.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
+    <div class="eyebrow">Con todo mi amor</div>
+    <h2 class="sec-title">Mi Familia</h2>
+    <div class="fam-card">
+      <span class="kx-rim" aria-hidden="true"><i></i></span><span class="kx-line" aria-hidden="true"></span>
+      <ul><li><b>JUANA ROJAS HDZ</b><span>( MI MADRE AMADA)</span></li><li><b>FELIPE ALVAREZ GOMEZ</b><span>( MI PADRE FUERTE)</span></li><li><b>FELIPE ALVAREZ ROJAS</b><span>( MI HERMANO EXTRAORDINARIO)</span></li><li><b>JULIÁN LOPEZ ALVAREZ</b><span>( MI HIJO MI REY POR SIEMPRE)</span></li><li><b>JIMENA LÓPEZ ÁLVAREZ</b><span>( MI HIJA MI PRINCESA HERMOSA PEQUEÑA POR SIEMPRE)</span></li></ul>
+      <p class="fam-todos">A TODA MI FAMILIA QUE ES LA MEJOR</p>
+    </div>
+  </section>
+
   <section class="lug-sec rv" id="slugar" aria-label="El lugar">
     <div class="vb vb-viento" style="--bgv:url(bg-floral-3.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
     <div class="eyebrow">Celebración</div>
@@ -1293,6 +1322,7 @@ html body #scd>.lp-sfade,html body #sdc>.lp-sfade,html body #srsvp>.lp-sfade{pos
     <h2 class="sec-title">Dress Code</h2>
     <div class="dc-note">80's y 90's</div>
     <div class="dc-warn">✦ &nbsp; Saca tu mejor look de la época &nbsp; ✦</div>
+    <div class="dc-pal" aria-label="Paleta sugerida"><span class="dc-pal-t">Colores sugeridos</span><div><i style="--c:#ee719e"></i><i style="--c:#556e4e"></i><i style="--c:#6494e1"></i><i style="--c:#ffa57d"></i></div></div>
     <div class="dc-duo" id="dcDuo">
       <figure class="dc-fig2"><img src="./caballero.png" alt="Caballero" decoding="async" onerror="document.getElementById('dcDuo').classList.add('falta')"><figcaption>Caballero</figcaption></figure>
       <figure class="dc-fig2"><img src="./dama.png" alt="Dama" decoding="async" onerror="document.getElementById('dcDuo').classList.add('falta')"><figcaption>Dama</figcaption></figure>
@@ -2599,7 +2629,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 <script>
 /* brillos Kiara: borde que destella + reflejo en cards, y brillo en textos */
 (function(){
-  var cards=document.querySelectorAll('.cd-box,#invitado-card,.rsvp2-bandeja,.rsvp2-pases,.album-qr-frame');
+  var cards=document.querySelectorAll('.cd-box,#invitado-card,.rsvp2-bandeja,.rsvp2-pases,.album-qr-frame,.fam-card');
   [].forEach.call(cards,function(c,k){if(c.querySelector(':scope>.kx-rim'))return;c.classList.add('kx-card');
     c.style.setProperty('--del',(-k*1.7)+'s');
     ['kx-line','kx-sheen','kx-rim'].forEach(function(n){var e=document.createElement('span');e.className=n;e.setAttribute('aria-hidden','true');if(n!=='kx-line')e.appendChild(document.createElement('i'));c.insertBefore(e,c.firstChild);});});
