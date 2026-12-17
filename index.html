@@ -1158,6 +1158,21 @@ html body #scd>.lp-sfade,html body #sdc>.lp-sfade,html body #srsvp>.lp-sfade{pos
 .dc-pal-t{display:block;font:italic 500 15px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;color:#4A2A36;margin-bottom:12px}
 .dc-pal div{display:flex;justify-content:center;gap:11px}
 .dc-pal i{width:38px;height:38px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,247,236,.9),0 0 0 4px rgba(183,110,121,.45),0 8px 16px -8px rgba(74,31,51,.5)}
+
+/* Itinerario */
+.iti-sec{position:relative;isolation:isolate;padding:76px 22px 84px;text-align:center}
+.iti-card{max-width:340px;margin:26px auto 0;padding:34px 26px 30px;border-radius:20px;
+  background:linear-gradient(152deg,rgba(255,255,255,.82),rgba(255,250,242,.62) 40%,rgba(246,213,188,.42));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 26px 50px -22px rgba(74,31,51,.42),0 0 38px -10px rgba(183,110,121,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+.iti-list{list-style:none;margin:0;padding:0;position:relative}
+.iti-list::before{display:none}
+.iti-list li{position:relative;padding:20px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.iti-list li+li::before{content:'';display:block;width:7px;height:7px;margin:0 auto 14px;transform:rotate(45deg);background:#B76E79;box-shadow:0 0 10px 2px rgba(246,213,188,.95)}
+.iti-h{position:relative;z-index:2;padding:0;font:500 34px/1.05 'Cormorant Garamond',serif;color:#4A1F33;font-variant-numeric:lining-nums}
+.iti-h em{font-style:italic;font-size:19px;color:#9b4b69;margin-left:3px}
+.iti-h2{font-size:26px;font-style:italic;color:#9b4b69}
+.iti-e{position:relative;z-index:2;padding:0;font:600 15px/1.2 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:#4A2A36}
 </style>
 </head>
 <body>
@@ -1303,6 +1318,20 @@ html body #scd>.lp-sfade,html body #sdc>.lp-sfade,html body #srsvp>.lp-sfade{pos
       <b class="lug-nom">Coral Clubes Santa María</b>
       <span class="lug-dir">Carr. Federal México-Cuautla Km 48.5<br>Chalco, Edo. de México</span>
       <a class="lug-btn" href="https://www.google.com/maps/search/?api=1&query=Coral%20Clubes%20Santa%20Mar%C3%ADa%2C%20Carr.%20Federal%20M%C3%A9xico-Cuautla%20Km%2048.5%2C%20Chalco%2C%20M%C3%A9x." target="_blank" rel="noopener">Ver ubicación</a>
+    </div>
+  </section>
+
+  <section class="iti-sec rv" id="siti" aria-label="Itinerario">
+    <div class="vb vb-viento" style="--bgv:url(bg-gracia.jpg)" aria-hidden="true"><i class="vt-base"></i><i class="vt vt-tl"></i><i class="vt vt-tr"></i><i class="vt vt-bl"></i><i class="vt vt-br"></i></div>
+    <div class="eyebrow">Programa</div>
+    <h2 class="sec-title">Itinerario</h2>
+    <div class="iti-card kx-card">
+      <span class="kx-line" aria-hidden="true"></span><span class="kx-sheen" aria-hidden="true"><i></i></span><span class="kx-rim" aria-hidden="true"><i></i></span>
+      <ol class="iti-list">
+        <li><b class="iti-h">5:00 <em>pm</em></b><span class="iti-e">Recepción</span></li>
+        <li><b class="iti-h">6:00 <em>pm</em></b><span class="iti-e">Comida</span></li>
+        <li><b class="iti-h iti-h2">Y después</b><span class="iti-e">Bailes</span></li>
+      </ol>
     </div>
   </section>
 
@@ -2633,7 +2662,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
   [].forEach.call(cards,function(c,k){if(c.querySelector(':scope>.kx-rim'))return;c.classList.add('kx-card');
     c.style.setProperty('--del',(-k*1.7)+'s');
     ['kx-line','kx-sheen','kx-rim'].forEach(function(n){var e=document.createElement('span');e.className=n;e.setAttribute('aria-hidden','true');if(n!=='kx-line')e.appendChild(document.createElement('i'));c.insertBefore(e,c.firstChild);});});
-  var txt=document.querySelectorAll('.sec-title,.hero-number,.hero-names .lp-glints,.lug-nom,footer .fn,.ls-title,.inv-nombre');
+  var txt=document.querySelectorAll('.iti-h:not(.iti-h2),.sec-title,.hero-number,.hero-names .lp-glints,.lug-nom,footer .fn,.ls-title,.inv-nombre');
   [].forEach.call(txt,function(t,k){t.classList.add('kx-foil');t.style.setProperty('--fdel',(-k*1.3)+'s');});
 })();
 </script>
